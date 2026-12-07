@@ -1,8 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { index as productsIndex, create as productsCreate } from '@/routes/products';
 
-//table className="w-full border-collapse border border-slate-400"
-
 export default function Index() {
     return (
         <>
