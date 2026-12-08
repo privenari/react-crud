@@ -15,9 +15,12 @@ export default function Index() {
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
 
             {(flash?.success || flash?.error) && (
-                <Alert variant={'default'}>
-                    <AlertTitle>{flash.success ? 'Correcto' : 'Error'}</AlertTitle>
-                    <AlertDescription>{flashMessages}</AlertDescription>
+                <Alert variant={'default'} className={`${flash?.success ? 'bg-blue-100' : (flash?.error ? 'bg-red-100 text-red-800' : '')} ml-auto max-w-md`}>
+                    {/* <AlertTitle className="text-blue-800">{flash.success ? 'Correcto' : 'Error'}</AlertTitle> */}
+                    <AlertDescription className="text-blue-800">
+                        {flash.success ? 'Correcto!' : 'Error!'} { '' }
+                        {flashMessages}
+                    </AlertDescription>
                 </Alert>
             )}
 
