@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ProductFormRequest;
 use App\Models\Product;
+use Exception;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 
 class ProductController extends Controller
@@ -28,11 +30,37 @@ class ProductController extends Controller
     /**
      * Store a newly created resource in storage.
      * @param ProductFormRequest $request
-     * @return void
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function store(ProductFormRequest $request)
     {
-        dd($request->all());
+        //dd($request->all());
+
+        try {
+            $featuredImage = null;
+            if ($request->file('featured_image')) {
+                $featuredImage = $request->file('featured_image');
+                $featuredImageOriginalName = $featuredImage->getClientOriginalName();
+                $featuredImage = $featuredImage->store('featured_images', 'public');
+            }
+
+            $product = Product::create([
+                'name' => $request->input('name'),
+                'description' => $request->input('description'),
+                'price' => $request->input('price'),
+                'feature_image' => $featuredImage,
+                'name_feature_image' => $featuredImageOriginalName ?? null,
+            ]);
+
+            if ($product) {
+                return redirect()->route('products.index')->with('success', 'Producto creado exitosamente.');
+            } else {
+                return redirect()->back()->with('error', 'Hubo un error al crear el producto.');
+            }
+        } catch ( Exception $e) {
+            Log::error('Error al crear el producto: ' . $e->getMessage());
+            return redirect()->back()->with('error', 'Hubo un error al crear el producto. Por favor, inténtelo de nuevo más tarde.');
+        }
     }
 
     /**

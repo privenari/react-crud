@@ -1,11 +1,25 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
 import { index as productsIndex, create as productsCreate } from '@/routes/products';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function Index() {
+
+    //console.log(usePage());
+    const { flash } = usePage<{ flash: { success?: string; error?: string } }>().props;
+    const flashMessages = flash?.success || flash?.error;
+    console.log('Flash messages:', flash);
+
     return (
         <>
             <Head title="Gestionar" />
             <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
+
+            {(flash?.success || flash?.error) && (
+                <Alert variant={'default'}>
+                    <AlertTitle>{flash.success ? 'Correcto' : 'Error'}</AlertTitle>
+                    <AlertDescription>{flashMessages}</AlertDescription>
+                </Alert>
+            )}
 
                 {/* Botón para agregar producto */}
                 <div className="ml-auto">

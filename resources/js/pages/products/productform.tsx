@@ -29,7 +29,15 @@ export default function ProductForm() {
             },
         });
         console.log(data); // Veremos si podemos ver los datos de entrada en la consola del navegador
-    }
+    };
+
+    // Función para manejar la carga de archivos
+    const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+        //console.log('Archivo seleccionado:', e.target.files);
+        if (e.target.files && e.target.files.length > 0) {
+            setData('featured_image', e.target.files[0]);
+        }
+    };
 
     return (
         <>
@@ -91,6 +99,7 @@ export default function ProductForm() {
                                     />
                                     <InputError message={errors.description} className="mt-2 text-sm text-red-600" />
                                 </div>
+
                                 {/* Campo de entrada para el precio del producto */}
                                 <div className="grid gap-2">
                                     <label htmlFor="price">Precio del producto</label>
@@ -106,11 +115,13 @@ export default function ProductForm() {
                                     />
                                     <InputError message={errors.price} className="mt-2 text-sm text-red-600" />
                                 </div>
+
                                 {/* Campo para imagen destacada */}
                                 <div className="grid gap-2">
                                     <label htmlFor="featured_image">Imagen destacada</label>
                                     <input
                                         id="featured_image"
+                                        onChange={handleFileUpload}
                                         name="featured_image"
                                         type="file"
                                         tabIndex={4}
