@@ -4,6 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { index as productsIndex } from '@/routes/products';
 import { store as ProductsStore } from '@/routes/products';
+import InputError from '@/components/input-error';
 
 export default function ProductForm() {
 
@@ -53,6 +54,7 @@ export default function ProductForm() {
                     <CardContent>
                         <form onSubmit={submit} className="space-y-4 flex flex-col" autoComplete="off">
                             <div className="grid flex flex-col gap-6"> {/* Contenedor para todos los campos de entrada */}
+
                                 {/* Campo de entrada para el nombre del producto */}
                                 <div className="grid gap-2">
                                     <label htmlFor="name">Nombre del producto</label> {/* En React se utiliza el for como htmlFor*/}
@@ -67,7 +69,9 @@ export default function ProductForm() {
                                         tabIndex={1}
                                         className="w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                                     />
+                                    <InputError message={errors.name} className="mt-2 text-sm text-red-600" />
                                 </div>
+
                                 {/* Campo de entrada para la descripción del producto */}
                                 <div className="grid gap-2">
                                     <label htmlFor="description">Descripción del producto</label>
@@ -85,6 +89,7 @@ export default function ProductForm() {
                                         }}
                                         className="min-h-24 w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                                     />
+                                    <InputError message={errors.description} className="mt-2 text-sm text-red-600" />
                                 </div>
                                 {/* Campo de entrada para el precio del producto */}
                                 <div className="grid gap-2">
@@ -99,6 +104,7 @@ export default function ProductForm() {
                                         tabIndex={3}
                                         className="w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                                     />
+                                    <InputError message={errors.price} className="mt-2 text-sm text-red-600" />
                                 </div>
                                 {/* Campo para imagen destacada */}
                                 <div className="grid gap-2">
@@ -110,6 +116,7 @@ export default function ProductForm() {
                                         tabIndex={4}
                                         className="w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                                     />
+                                    <InputError message={errors.featured_image} className="mt-2 text-sm text-red-600" />
                                 </div>
 
                                 {/* Botón para enviar el formulario */}
