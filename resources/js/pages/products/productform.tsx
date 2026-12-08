@@ -1,10 +1,35 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, useForm } from '@inertiajs/react';
 import { create as productsCreate } from '@/routes/products';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { index as productsIndex } from '@/routes/products';
+import { store as ProductsStore } from '@/routes/products';
 
 export default function ProductForm() {
+
+    const {data, setData, post, processing, errors} = useForm({
+        name: '',
+        description: '',
+        price: '',
+        featured_image: null as File | null,
+    });
+
+    // Función para manejar el envío del formulario
+    const submit = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        post(ProductsStore().url, {
+            onSuccess: () => {
+                console.log('Producto creado con éxito');
+                // Redirigir a la página de gestión de productos después de crear el producto
+                //window.location.href = productsIndex().url;
+            },
+            onError: (errors) => {
+                console.error('Errores de validación:', errors);
+            },
+        });
+        console.log(data); // Veremos si podemos ver los datos de entrada en la consola del navegador
+    }
+
     return (
         <>
             <Head title="Agregar producto" />
@@ -26,12 +51,14 @@ export default function ProductForm() {
                     </CardHeader>
 
                     <CardContent>
-                        <form className="space-y-4 flex flex-col" autoComplete="off">
+                        <form onSubmit={submit} className="space-y-4 flex flex-col" autoComplete="off">
                             <div className="grid flex flex-col gap-6"> {/* Contenedor para todos los campos de entrada */}
                                 {/* Campo de entrada para el nombre del producto */}
                                 <div className="grid gap-2">
                                     <label htmlFor="name">Nombre del producto</label> {/* En React se utiliza el for como htmlFor*/}
                                     <input
+                                        value={data.name}
+                                        onChange={(e) => setData('name', e.target.value)}
                                         id="name"
                                         name="name"
                                         type="text"
@@ -45,6 +72,8 @@ export default function ProductForm() {
                                 <div className="grid gap-2">
                                     <label htmlFor="description">Descripción del producto</label>
                                     <textarea
+                                        value={data.description}
+                                        onChange={(e) => setData('description', e.target.value)}
                                         id="description"
                                         name="description"
                                         placeholder="Ingrese la descripción del producto"
@@ -61,11 +90,12 @@ export default function ProductForm() {
                                 <div className="grid gap-2">
                                     <label htmlFor="price">Precio del producto</label>
                                     <input
+                                        value={data.price}
+                                        onChange={(e) => setData('price', e.target.value)}
                                         id="price"
                                         name="price"
                                         type="text"
                                         placeholder="Ingrese el precio del producto"
-                                        autoFocus
                                         tabIndex={3}
                                         className="w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                                     />
@@ -77,7 +107,6 @@ export default function ProductForm() {
                                         id="featured_image"
                                         name="featured_image"
                                         type="file"
-                                        autoFocus
                                         tabIndex={4}
                                         className="w-full rounded border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                                     />
